@@ -99,3 +99,17 @@ arr=np.array([[10,20,30],
 
 arr2=np.array([5,10,15])
 print(arr+arr2)
+
+#Create `a` with shape `(3,1)` containing `[[1],[2],[3]]` and `b` with shape `(4,)` containing `[10,20,30,40]`. Add them using broadcasting.
+a=np.array([[1], [2], [3]])
+b=np.array([10,20,30,40])
+print(a+b)
+
+#Actual values are `[100,200,300]` and predicted values are `[90,210,280]`. Calculate the errors and their squared values using vectorization.
+actual=np.array([100,200,300])
+predicted=np.array([90,210,280])
+
+error=actual-predicted
+squared_errors=error**2
+print(error)
+print(squared_errors)
