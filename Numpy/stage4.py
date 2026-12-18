@@ -21,5 +21,13 @@ data = np.array([
     [35, 95000, 5]
 ])
 
-x=data[:3]
-print(x)
+firsrt=data[:3]
+print(firsrt)
+salary=data[:,1]
+print(salary)
+
+x=data[:,0,1]
+
+y= data[:,2]
+
+new_y=y.reshape(-1,2)
