@@ -82,3 +82,76 @@ MAE= np.mean(np.abs(error))
 MSE=np.mean(error**2)
 RMSE=np.sqrt(MSE)
 
+
+
+
+"""Linear Regression from Scratch"""
+
+
+import numpy as np
+
+# 1. Dataset
+X = np.array([500, 700, 900, 1100, 1300, 1500, 1700],
+             dtype=float)
+
+y = np.array([25, 35, 45, 55, 65, 75, 85],
+             dtype=float)
+
+# 2. Feature scaling
+X = X / 1000
+
+# 3. Train-test split
+X_train = X[:5]
+y_train = y[:5]
+
+X_test = X[5:]
+y_test = y[5:]
+
+# 4. Initialize parameters
+w = 0.0
+b = 0.0
+
+learning_rate = 0.01
+epochs = 10000
+n = len(X_train)
+
+# 5. Gradient descent
+for epoch in range(epochs):
+
+    # Predictions
+    y_pred = w * X_train + b
+
+    # Loss
+    loss = np.mean((y_train - y_pred) ** 2)
+
+    # Gradients
+    dw = (-2/n) * np.sum(X_train * (y_train - y_pred))
+    db = (-2/n) * np.sum(y_train - y_pred)
+
+    # Update parameters
+    w -= learning_rate * dw
+    b -= learning_rate * db
+
+# 6. Test predictions
+y_test_pred = w * X_test + b
+
+# 7. Evaluation
+mae = np.mean(np.abs(y_test - y_test_pred))
+mse = np.mean((y_test - y_test_pred) ** 2)
+rmse = np.sqrt(mse)
+
+# 8. New prediction
+new_house = np.array([1.2])
+new_prediction = w * new_house + b
+
+print("Weight:", w)
+print("Bias:", b)
+
+print("Actual:", y_test)
+print("Predicted:", y_test_pred)
+
+print("MAE:", mae)
+print("MSE:", mse)
+print("RMSE:", rmse)
+
+print("1200 sq ft house price:", new_prediction[0], "lakhs")
