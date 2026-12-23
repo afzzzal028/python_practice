@@ -20,7 +20,7 @@ df.info()       # Data types and missing values
 df.describe()   # Statistical summary
 df[""].value_counts() #tell the occurance of object
 df.isnull().sum() #check the sum of null values in dataframe
-df[].unique #give the array of unique elements
+df["Age"].unique #give the array of unique elements
 
 
 #selecting columns
